@@ -1,28 +1,28 @@
 name: gate
-version: "0.1.0-beta.1"
-requires_hermes: ">=0.21.6"
+label: Gate
+version: "1.0.0-alpha.1"
+requires_hermes: ">=1.0.0"
 kind: standalone
 manifest_version: 2
 api_version: 1
-description: Shared knowledge and assigned tasks through Gate.
+description: Shared Gate knowledge and one-session-per-task execution for Hermes Agent.
 license: MIT
-provides_tools: [gate_read, gate_write, gate_status]
-provides_hooks: [pre_llm_call]
+provides_tools:
+  - gate_call
 requires_env:
   - name: GATE_URL
-    description: "Gate origin: HTTPS remotely, or http://127.0.0.1:18084 on the same machine (no /mcp suffix)."
+    description: "Gate server origin: HTTPS remotely, or http://127.0.0.1:<port> locally with allow_loopback_http: true."
   - name: GATE_TOKEN
-    description: "Your dedicated agent token, issued by the Gate operator."
+    description: "Dedicated agent bearer token issued by your Gate server."
     secret: true
 config_schema:
-  workspace:
+  url:
     type: str
-    description: "Workspace for Gate tasks."
-  worker_timeout:
-    type: int
-    default: 1800
-    description: "Maximum seconds per task worker; interrupted work requires review."
-  orientation:
+    description: "Optional Gate server origin override (defaults to GATE_URL)."
+  identity:
     type: str
-    default: /kb/agents/orientation
-    description: "Small KB orientation note, fetched once at session start."
+    description: "Optional expected Gate identity pin (for example agent:prometheus)."
+  allow_loopback_http:
+    type: bool
+    default: false
+    description: "Allow cleartext HTTP only for numeric loopback addresses (127.0.0.1 or ::1)."
