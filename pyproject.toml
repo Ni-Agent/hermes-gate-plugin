@@ -1,6 +1,6 @@
 [project]
 name = "hermes-gate-plugin"
-version = "0.1.0b1"
-description = "Native Hermes client for a separately hosted Gate"
+version = "1.0.0a1"
+description = "Self-contained Hermes Agent plugin for Gate"
 requires-python = ">=3.11"
 dependencies = []
